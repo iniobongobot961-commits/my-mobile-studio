@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Mobile Studio by IniArt</title>
+<meta name="claude:search" content="A phone recording studio for singers and choirs. Record voices in layers, tune them, add harmonies and effects, mix them, and merge several videos into one multi-screen video. Has a sample four-part song to play with. Also called a multitrack voice recorder, vocal studio, auto-tune app or split-screen video maker. Deep teal with coral and bright voice colours.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#062a2e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#062a2e;--deep:#041e21;--lift:#0f4046;--ink:#f0fbf8;--soft:#a5c9c6;--rec:#ff5b4d;--key:#7df0cf}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;line-height:1.12;margin:0}h2{font-size:19px;margin:24px 0 10px}p{margin:0}
+button,.btn{font:700 16px Figtree,system-ui,sans-serif;min-height:46px;padding:9px 16px;border:0;border-radius:12px;background:var(--lift);color:var(--ink);cursor:pointer}
+.go{background:var(--key);color:#04211c}.red{background:var(--rec);color:#280300}button:disabled{opacity:.4}
+input,select,textarea{width:100%;font:16px Figtree,system-ui,sans-serif;min-height:46px;padding:9px 12px;border:0;border-radius:12px;background:var(--lift);color:var(--ink)}
+input[type=range]{padding:0;background:none;accent-color:var(--key);min-height:44px}textarea{min-height:200px}
+label{display:block;font-weight:500;margin-bottom:8px}.soft{color:var(--soft)}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100%;display:flex;flex-direction:column;max-width:900px;margin:auto}#main{flex:1;overflow-y:auto;min-height:0;padding:0 16px 24px}
+.bt{display:flex;flex-wrap:wrap;gap:8px}.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #ffffff1c}.row>div{flex:1}
+#hero{margin:0 -16px;text-align:center;padding:26px 16px 0;background:var(--deep);overflow:hidden}#hero h1{font-size:clamp(33px,9.6vw,58px)}#hero svg{display:block;width:calc(100% + 32px);margin:6px -16px 0}
+header{display:flex;gap:8px;align-items:center;padding:10px 16px}header b{flex:1;font:500 17px Unbounded,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabs{display:flex;padding:0 16px;gap:4px}#tabs button{flex:1;background:none;color:var(--soft);border-radius:0;border-bottom:3px solid transparent;padding:8px 2px}#tabs [aria-pressed=true]{color:var(--ink);border-color:var(--c,var(--key))}
+.tr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;background:var(--deep);border-radius:16px;padding:10px 12px;margin-top:10px}.tr canvas{grid-column:1/-1;width:100%;height:58px;display:block;cursor:pointer}
+.tr>.nm{background:none;text-align:left;padding:4px 0;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr .nm small{display:block;font-weight:400;color:var(--soft);font-size:14px;line-height:1.2}
+.dot{width:14px;height:34px;border-radius:7px;background:var(--c)}.sq{width:44px;padding:0;min-height:44px}.sq[aria-pressed=true]{background:var(--key);color:#04211c}
+#dock{background:var(--deep);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center}#dock .l{display:flex;gap:8px}#clk{font:500 20px Unbounded,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+#rec{width:74px;height:74px;border-radius:50%;background:var(--ink);padding:0;display:grid;place-items:center}#rec i{width:58px;height:58px;border-radius:50%;background:var(--rec);transition:all .2s}#rec.on i{width:30px;height:30px;border-radius:7px}
+.pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}.pre button{text-align:left;min-height:62px;line-height:1.2}.pre small{display:block;font-weight:400;opacity:.8;font-size:14px;margin-top:2px}.pre [aria-pressed=true],.bt [aria-pressed=true]{background:var(--key);color:#04211c}
+.sl{display:grid;grid-template-columns:116px 1fr 62px;gap:10px;align-items:center}.sl output{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.mx{background:var(--deep);border-radius:16px;padding:10px 14px;margin-top:10px;border-left:0}
+#vc{display:block;margin:14px auto 0;max-width:100%;max-height:52vh;border-radius:14px;background:#000}
+dialog{border:0;border-radius:20px;padding:20px;width:min(560px,calc(100vw - 20px));max-height:90vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#020f11cc}dialog h2{margin-top:0}
+#live{position:fixed;inset:0;background:var(--deep);z-index:5;display:flex;flex-direction:column;align-items:center;padding:18px 16px 24px;gap:12px}#live[hidden]{display:none}#cnt{font:700 76px/1 Unbounded,sans-serif;color:var(--rec);min-height:76px}#wrd{flex:1;overflow-y:auto;white-space:pre-wrap;font-size:26px;line-height:1.5;text-align:center;width:100%;max-width:640px}#cam{max-width:100%;max-height:38vh;border-radius:16px;transform:scaleX(-1)}#lv{width:min(100%,520px);height:70px}
+#toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--ink);color:#04211c;border-radius:12px;padding:10px 16px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);z-index:99;display:flex;gap:12px;align-items:center}#toast[hidden]{display:none}#toast button{background:#04211c;color:#fff}
+</style></head><body>
+<div id="app"><div id="top"></div><main id="main"></main><div id="foot"></div></div>
+<div id="live" hidden><div id="cnt"></div><video id="cam" muted playsinline hidden></video><canvas id="lv" width="520" height="70"></canvas><div id="wrd"></div><button class="red" id="done" style="min-width:220px;min-height:60px;font-size:20px">Stop</button></div>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script></body></html>
